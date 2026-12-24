@@ -1,0 +1,7 @@
+# Personal data. Never commit: real profile, contact details, job ads, CVs, letters, tracker.
+private/
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
