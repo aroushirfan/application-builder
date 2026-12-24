@@ -1,7 +1,7 @@
 # Application builder
 
 Paste a job ad. Get an honest answer about the fit, a one-page CV, a letter draft and a tracker row.
-It runs on your own computer and sends nothing anywhere. You read everything and you apply yourself.
+It runs on your own computer and sends nothing anywhere unless you turn on the optional language model. You read everything and you apply yourself.
 
 ## What makes it different
 
@@ -60,5 +60,5 @@ The second command starts the real app, uses it over HTTP and prints what happen
 - "Used in one project" and "used every day" both count as yes. The note tells you how strong the proof is.
 - Vague ads give no verdict. Finnish ads work partly. Other languages do not.
 - Gates are patterns. An unusual sentence can slip through, so still read the ad.
-- After you edit the letter by hand, the check is looser, because the evidence ids are gone. It catches first-person claims about skills you do not have, not every untrue sentence.
+- After you edit the letter by hand, the check is looser, because the evidence ids are gone. It catches first-person claims about skills you do not have, not every untrue sentence. "I led a team of ten" or "I am an expert" in a skill you do have would pass.
 - It cannot tell whether a letter is good. That is your job.

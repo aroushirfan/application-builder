@@ -40,6 +40,8 @@ I_CLAIM = re.compile(
     r"\bI have (?:\w+ ){0,3}(?:experience|knowledge|skills)\b", re.I)
 NOT_YET = re.compile(r"(haven.t|have not|not yet|new to me|don.t (?:have|know)|do not (?:have|know)|never used|"
                      r"(?:keen|eager|excited|want|like|love|happy) to learn|to learn more about|curious about|interested in)", re.I)
+YEARS_CLAIM = re.compile(r"\b(?:I|my)\b.*\b(?:\d+\+?|two|three|four|five|six|several|many) years\b(?! old).*"
+                         r"(?:experience|work|develop|programm|using|engineer)", re.I)
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 
 
@@ -53,6 +55,16 @@ def style_problems(text, profile, where=""):
     for rule in profile.banned:
         if re.search(rule["pattern"], text, re.I):
             out.append(Problem(where, rule["why"], text))
+    for s in split_sentences(text):
+        m = re.search(r"\b(?:fluent|fluently|native|professional|excellent|perfect)\b(?:\W+\w+){0,3}?\W+(Finnish|Swedish|German|Danish|Norwegian|French|Spanish)\b|"
+                      r"\b(Finnish|Swedish|German|Danish|Norwegian|French|Spanish) (?:fluently|very well)\b", s, re.I)
+        if m and re.search(r"\b(I|my)\b", s) and not re.search(r"\bnot\b|n.t\b|\byet\b", s):
+            language = (m[1] or m[2]).capitalize()
+            level = profile.person["languages"].get(language, "none")
+            if level[:2] not in ("B2", "C1", "C2", "na"):
+                out.append(Problem(where, f"Your {language} level is {level}, so this is too strong.", s))
+        if YEARS_CLAIM.search(s) and profile.person["years_professional"] < 1:
+            out.append(Problem(where, "This claims years of experience that your profile does not show.", s))
     gpa, scale = profile.person["gpa"], profile.person["gpa_scale"]
     for m in re.finditer(r"\b(?:GPA|grade average|grade point average)\b\D{0,15}(\d[.,]\d+)(?:\s*(?:/|out of)\s*(\d(?:[.,]\d+)?))?", text, re.I):
         if m[1].replace(",", ".") != gpa or (m[2] and float(m[2].replace(",", ".")) != float(scale)):

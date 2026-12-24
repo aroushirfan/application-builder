@@ -50,3 +50,17 @@ def test_free_text_company_facts_are_fine_but_own_claims_need_proof(profile):
 def test_free_text_placeholder_and_numbers(profile):
     assert check_free_text("[WRITE THIS YOURSELF]", profile)
     assert check_free_text("I wrote 9000 tests.", profile)
+
+
+@pytest.mark.parametrize("text,ok", [
+    ("I speak fluent Finnish.", False), ("My Finnish is not fluent yet, I am at A2.", True),
+    ("Fluent in English, and I am learning Finnish.", True), ("You need fluent Finnish speakers.", True),
+    ("I have five years of experience in software.", False), ("I have learned a lot in four years at school.", True),
+])
+def test_language_and_years_are_not_stretched(text, ok, profile):
+    assert (check_free_text(text, profile) == []) is ok
+
+
+def test_known_weak_spot(profile):
+    """No skill and no odd number, so this passes. A person has to read the letter."""
+    assert check_free_text("I led a team of ten people.", profile) == []
