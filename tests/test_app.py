@@ -92,3 +92,12 @@ def test_bad_input_gets_a_clear_message(site, good_ad, change):
     data = {"ad": good_ad, "company": "Acme", "title": "Developer", "why": "x", **change}
     answer = post(site, "/build", **data)
     assert answer.status_code == 400 and "That did not work" in answer.text
+
+
+def test_mistake_in_the_profile_is_explained(tmp_path, good_ad):
+    broken = tmp_path / "profile.yaml"
+    broken.write_text((ROOT / "sample" / "profile.yaml").read_text(encoding="utf-8").replace("skills: [Git]", "skills: [Rust]"), encoding="utf-8")
+    site = create_app(broken, tmp_path / "out", tmp_path / "t.md").test_client()
+    site.token = re.search(r'name="token" value="([^"]+)"', site.get("/").text)[1]
+    page = post(site, "/assess", ad=good_ad)
+    assert page.status_code == 500 and "Rust" in page.text

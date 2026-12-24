@@ -16,7 +16,7 @@ from builder.ad_parser import clean, parse
 from builder.checker import check_blocks, check_free_text
 from builder.gates import check
 from builder.matcher import assess
-from builder.profile import load
+from builder.profile import ProfileError, load
 from builder.writer import build_cv, build_letter, cv_text, rank_projects
 
 ROOT = Path(__file__).resolve().parent
@@ -57,6 +57,10 @@ def create_app(profile_path=None, out_dir=None, tracker_path=None, today=None):
     @app.errorhandler(413)
     def problem(error):
         return render_template("message.html", title="That did not work", text=error.description), error.code
+
+    @app.errorhandler(ProfileError)
+    def bad_profile(error):
+        return render_template("message.html", title="Your profile file has a mistake", text=str(error)), 500
 
     # ---- helpers
     def read_form():
