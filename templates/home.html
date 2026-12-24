@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Paste a job ad</h1>
+<form method="post" action="{{ url_for('assess_page') }}">
+<input type="hidden" name="token" value="{{ token }}">
+<label>The whole ad text
+<textarea name="ad" rows="14" required placeholder="Copy everything from the job page and paste it here"></textarea></label>
+<label>Link (optional, only saved for you) <input name="link" type="url"></label>
+<button>Check the fit</button>
+</form>
+{% if saved %}
+<h2>Earlier applications</h2>
+<table>
+<tr><th>Date</th><th>Company</th><th>Role</th><th>Fit</th><th>Deadline</th><th>In tracker</th></tr>
+{% for a in saved %}
+<tr><td>{{ a.date }}</td><td><a href="{{ url_for('application', slug=a.slug) }}">{{ a.company }}</a></td><td>{{ a.title }}</td><td>{{ a.verdict }}</td><td>{{ a.deadline }}</td><td>{{ "yes" if a.tracked else "no" }}</td></tr>
+{% endfor %}
+</table>
+{% endif %}
+{% endblock %}

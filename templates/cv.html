@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ person.name }} - {{ ad.title }}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Calibri', 'Arial', sans-serif; line-height: 1.5; color: #333; background: #fff; padding: 40px; max-width: 1000px; margin: 0 auto; font-size: 13px; }
+        .header { text-align: center; margin-bottom: 22px; padding-bottom: 14px; border-bottom: 3px solid #2e7d32; }
+        .header h1 { font-size: 32px; color: #1a1a1a; margin-bottom: 6px; font-weight: 700; letter-spacing: 1px; }
+        .header .role { font-size: 13px; color: #2e7d32; font-weight: 600; margin-bottom: 8px; }
+        .contact-info { font-size: 11px; color: #666; display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+        .contact-info a { color: #2e7d32; text-decoration: none; }
+        .main-container { display: grid; grid-template-columns: 1fr 2fr; gap: 25px; margin-top: 18px; }
+        .right-column { border-left: 2px solid #e0e0e0; padding-left: 25px; }
+        .section { margin-bottom: 20px; }
+        .section-title { font-size: 15px; font-weight: 700; color: #2e7d32; text-transform: uppercase; margin-bottom: 9px; letter-spacing: 0.5px; border-bottom: 2px solid #2e7d32; padding-bottom: 4px; }
+        .summary { grid-column: 1 / -1; margin-bottom: 18px; }
+        .summary p { font-size: 12px; text-align: justify; line-height: 1.6; }
+        .skill-category { margin-bottom: 13px; }
+        .skill-category h4 { font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 4px; }
+        .skill-category ul { list-style: none; font-size: 11px; line-height: 1.6; }
+        .skill-category ul li:before { content: "▪ "; color: #2e7d32; font-weight: bold; margin-right: 4px; }
+        .education-item { margin-bottom: 14px; }
+        .education-item h4 { font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 3px; }
+        .education-item .degree { font-size: 11px; color: #555; margin-bottom: 2px; }
+        .education-item .details { font-size: 10px; color: #666; line-height: 1.5; }
+        .experience-item { margin-bottom: 16px; }
+        .experience-header h4 { font-size: 13px; font-weight: 600; color: #1a1a1a; margin-bottom: 2px; }
+        .experience-header .company-date { font-size: 11px; color: #555; display: flex; justify-content: space-between; margin-bottom: 5px; }
+        .experience-item ul { list-style: none; font-size: 11px; line-height: 1.55; padding-left: 0; }
+        .experience-item ul li { margin-bottom: 4px; padding-left: 14px; position: relative; }
+        .experience-item ul li:before { content: "•"; color: #2e7d32; font-weight: bold; position: absolute; left: 0; }
+        .projects-item { margin-bottom: 13px; }
+        .projects-item h4 { font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 2px; }
+        .projects-item .stack { font-size: 10px; color: #2e7d32; font-weight: 600; margin-bottom: 3px; }
+        .projects-item ul { list-style: none; font-size: 11px; line-height: 1.5; }
+        .projects-item ul li { margin-bottom: 3px; padding-left: 13px; position: relative; }
+        .projects-item ul li:before { content: "→"; color: #2e7d32; position: absolute; left: 0; }
+        .languages { font-size: 11px; line-height: 1.7; }
+        @page { size: A4; margin: 8mm; }
+        @media print { body { padding: 4px 8px; zoom: 0.92; } .main-container { gap: 20px; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>{{ person.name | upper }}</h1>
+        <div class="role">{{ cv.headline }}</div>
+        <div class="contact-info">
+            <span>{{ cv.contact_line }}</span>
+            <span>{{ person.phone }}</span>
+            <span><a href="mailto:{{ person.email }}">{{ person.email }}</a></span>
+            {% for link in (person.github, person.linkedin) %}
+            <span><a href="{{ link }}">{{ link | replace("https://", "") | replace("www.", "") | trim("/") }}</a></span>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="summary section">
+        <div class="section-title">Professional Summary</div>
+        <p>{{ cv.summary | map(attribute="text") | join(" ") }}</p>
+    </div>
+
+    <div class="main-container">
+        <div class="left-column">
+            <div class="section">
+                <div class="section-title">Skills</div>
+                {% for group, lines in cv.skills %}
+                <div class="skill-category">
+                    <h4>{{ group }}</h4>
+                    <ul>{% for line in lines %}<li>{{ line.text }}</li>{% endfor %}</ul>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="section">
+                <div class="section-title">Education</div>
+                <div class="education-item">
+                    <h4>{{ edu.school }}</h4>
+                    <div class="degree">{{ edu.degree }}</div>
+                    <div class="details">
+                        {{ edu.dates }} · {{ edu.status }} · GPA {{ person.gpa }}/{{ person.gpa_scale }}<br>
+                        <strong>{{ edu.highlight }}</strong> ({{ edu.credits }})<br>
+                        <strong>Coursework</strong> {{ edu.courses[:5] | map(attribute="name") | join(", ") }}
+                    </div>
+                </div>
+            </div>
+            <div class="section">
+                <div class="section-title">Languages</div>
+                <div class="languages">{% for line in person.language_lines %}{{ line }}<br>{% endfor %}</div>
+            </div>
+        </div>
+
+        <div class="right-column">
+            <div class="section">
+                <div class="section-title">Experience</div>
+                {% for x in cv.experience %}
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <h4>{{ x.title }}</h4>
+                        <div class="company-date"><span>{{ x.org }}, {{ x.place }}</span><span>{{ x.dates }}</span></div>
+                    </div>
+                    <div class="projects-item" style="margin:0 0 4px;"><div class="stack">{{ x.stack }}</div></div>
+                    <ul>{% for b in x.bullets %}<li>{{ b.text }}</li>{% endfor %}</ul>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="section">
+                <div class="section-title">Projects</div>
+                {% for x in cv.projects %}
+                <div class="projects-item">
+                    <h4>{{ x.name }} ({{ x.team }})</h4>
+                    <div class="stack">{{ x.stack }}{% if x.link %} · {{ x.link }}{% endif %}</div>
+                    <ul>{% for b in x.bullets %}<li>{{ b.text }}</li>{% endfor %}</ul>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

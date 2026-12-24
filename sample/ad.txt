@@ -1,0 +1,20 @@
+Junior Software Developer
+Acme Robotics is looking for a Junior Software Developer to join our team in Helsinki.
+
+What you will do
+* Build tools that help warehouse workers plan their day
+
+What we expect
+* Bachelor's degree in Computer Science or a related field
+* Experience with Python and REST APIs
+* Good skills in SQL
+* Experience with a web framework such as Angular or React
+* Kubernetes in production
+* Good communication skills in English
+
+Nice to have
+* Experience with Docker
+* Finnish is an advantage
+
+What we offer
+* Lunch benefit and a nice office

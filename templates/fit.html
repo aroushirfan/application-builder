@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% set names = {"met": "yes", "partly": "partly", "close": "close", "gap": "no", "soft": "show it", "gate": "see gates", "check": "read it"} %}
+{% block main %}
+<h1>{{ fit.verdict }}</h1>
+<p class="lead">{{ fit.why }}</p>
+{% if ad.guessed %}<p class="note warn">This ad has no clear list of requirements, so the lines below are guesses. Read the ad yourself.</p>{% endif %}
+{% if ad.language != "en" %}<p class="note warn">This ad is not in English. The tool understands less of it, so check every line.</p>{% endif %}
+
+<h2>Hard gates</h2>
+{% if fit.gates %}
+<ul class="gates">
+{% for g in fit.gates %}<li class="{{ g.level }}"><b>{{ g.name }}</b> {{ g.message }}{% if g.quote %}<q>{{ g.quote }}</q>{% endif %}</li>{% endfor %}
+</ul>
+{% else %}<p>None found. Still read the ad, a rule can be written in a way the tool misses.</p>{% endif %}
+
+<h2>Requirements</h2>
+{% if fit.counts.unsure %}<p class="note">{{ fit.counts.unsure }} must-have line(s) could not be judged. They are marked "read it" and are not in the count.</p>{% endif %}
+{% for must, name in [(true, "Must have"), (false, "Nice to have")] %}
+{% set rows = fit.matches | selectattr("must", "equalto", must) | list %}
+{% if rows %}
+<table>
+<tr><th class="s">Have it?</th><th>{{ name }}</th><th>Why</th></tr>
+{% for m in rows %}
+<tr class="{{ m.status }}"><td><span class="tag">{{ names[m.status] }}</span></td><td>{{ m.text }}</td>
+<td>{{ m.note }}{% set seen = [] %}{% for i in m.evidence %}{% if me.evidence[i].label not in seen %}{% set _ = seen.append(me.evidence[i].label) %}<small>{{ me.evidence[i].label }}</small>{% endif %}{% endfor %}</td></tr>
+{% endfor %}
+</table>
+{% endif %}
+{% endfor %}
+
+<h2>Make the CV and letter</h2>
+<form method="post" action="{{ url_for('build_page') }}">
+<input type="hidden" name="token" value="{{ token }}">
+<textarea name="ad" hidden>{{ raw }}</textarea>
+<input type="hidden" name="link" value="{{ link }}">
+<div class="two">
+<label>Company <input name="company" value="{{ ad.company }}" required></label>
+<label>Role <input name="title" value="{{ ad.title }}" required></label>
+</div>
+<p class="small">The tool guessed these two. Fix them if they are wrong.</p>
+<label>Why this company and this work? Write one or two true sentences in your own words.
+<textarea name="why" rows="4" placeholder="What do you like about what they build? Why do you want to do it?"></textarea></label>
+<p class="small">The letter stays "not ready" until you write this. No tool can know it, and it is the part people remember.</p>
+<label>Greeting (empty means "Dear {{ ad.company or 'hiring' }} team,") <input name="greeting"></label>
+<div class="two">
+{% for n in (0, 1) %}
+<label>{{ "First" if n == 0 else "Second" }} project
+<select name="project">{% for p in ranked %}<option value="{{ p.id }}"{% if loop.index0 == n %} selected{% endif %}>{{ p.name }}</option>{% endfor %}</select></label>
+{% endfor %}
+</div>
+<label class="row"><input type="checkbox" name="relocate" value="yes"> I am really willing to relocate to <input name="relocate_to" placeholder="city"></label>
+{% if llm_on %}<label class="row"><input type="checkbox" name="polish" value="yes"> Let the language model smooth the text (sends letter paragraphs to your provider, no contact details)</label>{% endif %}
+<button>Make them</button>
+</form>
+{% endblock %}

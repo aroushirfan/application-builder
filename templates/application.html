@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ a.company }}{% endblock %}
+{% block main %}
+<h1>{{ a.title }}, {{ a.company }}</h1>
+<p class="lead">{{ a.verdict }}. {{ a.why }}</p>
+{% if a.deadline %}<p>Deadline {{ a.deadline }}</p>{% endif %}
+{% for n in a.notes %}<p class="note">{{ n }}</p>{% endfor %}
+
+<h2>CV</h2>
+<p>{% for f in files %}<a class="file" href="{{ url_for('download', slug=slug, name=f) }}" target="_blank">{{ f }}</a> {% endfor %}</p>
+{% if a.pages == 1 %}<p class="note ok">The PDF is one page.</p>
+{% elif a.pages %}<p class="note warn">The PDF is {{ a.pages }} pages. Shorten it.</p>
+{% else %}<p class="note warn">No Edge or Chrome was found, so there is no PDF. Open cv.html, print it and check that it is one page.</p>{% endif %}
+<p class="small">cv.txt is the same CV in plain text, for forms that ask you to paste it. Files are in {{ folder }}</p>
+
+<h2>Letter {% if problems %}<span class="tag bad">not ready</span>{% else %}<span class="tag good">passes the checker</span>{% endif %}</h2>
+{% if problems %}<ul class="gates">{% for p in problems %}<li class="block"><b>{{ p.where }}</b> {{ p.message }}{% if p.text %}<q>{{ p.text[:220] }}</q>{% endif %}</li>{% endfor %}</ul>{% endif %}
+<form method="post" action="{{ url_for('save_letter', slug=slug) }}">
+<input type="hidden" name="token" value="{{ token }}">
+<textarea name="letter" rows="24" class="letter">{{ letter }}</textarea>
+<button>Save and check again</button>
+</form>
+<p class="small">Passing means no rule is broken. You still have to read it and agree with every word.</p>
+
+<details><summary>Where each sentence came from</summary>
+<table>{% for s in a.sources %}<tr><td>{{ s.text }}</td><td><small>{{ s.evidence | join(", ") }}</small></td></tr>{% endfor %}</table></details>
+{% if a.cautions %}<h2>Be careful in the interview</h2><ul>{% for c in a.cautions %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}
+
+<h2>Tracker</h2>
+{% if a.tracked %}<p>Already added. <code>{{ a.tracked }}</code></p>{% else %}
+<p>Do this after you have applied. You see the row before anything is written.</p>
+<form method="post" action="{{ url_for('tracker_page', slug=slug) }}">
+<input type="hidden" name="token" value="{{ token }}">
+<div class="two">
+<label>Date applied (empty means today) <input name="date" placeholder="2026-12-31"></label>
+<label>Follow up on (empty means a week later) <input name="follow" placeholder="2027-01-07"></label>
+<label>Via <input name="via" value="Direct"></label>
+<label>Person contacted <input name="person"></label>
+</div>
+<label class="row"><select name="with_letter"><option value="yes">I sent the letter too</option><option value="no">CV only</option></select></label>
+<button>Show me the row</button>
+</form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Add this row?</h1>
+<p>File <code>{{ tracker_file }}</code></p>
+<p class="rowtext"><code>{{ p.row }}</code></p>
+{% if not letter_ok %}<p class="note warn">The letter does not pass the checker, so the row says no letter was sent.</p>{% endif %}
+{% if p.same_company %}<p class="note warn">You already have this company in the tracker.</p>{% for r in p.same_company %}<p class="rowtext"><code>{{ r }}</code></p>{% endfor %}{% endif %}
+<form method="post">
+<input type="hidden" name="token" value="{{ token }}">
+<input type="hidden" name="fingerprint" value="{{ p.fingerprint }}">
+{% for k in ("via", "person", "date", "follow") %}<input type="hidden" name="{{ k }}" value="{{ clip[k] }}">{% endfor %}
+<input type="hidden" name="with_letter" value="{{ form.get('with_letter', 'yes') }}">
+<button name="confirm" value="yes">Yes, write it</button> <a href="{{ url_for('application', slug=slug) }}">No, go back</a>
+</form>
+{% endblock %}

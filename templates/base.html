@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Application builder{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><a href="{{ url_for('home') }}">Application builder</a> <span>Nothing is sent anywhere. You apply yourself.</span></header>
+{% if is_sample %}<p class="note warn">You are using the made-up sample profile. Copy <code>sample/profile.yaml</code> to <code>private/profile.yaml</code> and fill in your own facts.</p>{% endif %}
+<main>{% block main %}{% endblock %}</main>
+</body>
+</html>
