@@ -1,0 +1,108 @@
+# A made-up person, so you can try the tool. Copy this file to private/profile.yaml
+# and replace everything with your own facts.
+person:
+  name: Sam Example
+  phone: "+358 40 000 0000"
+  email: sam@example.com
+  github: https://github.com/example
+  linkedin: https://www.linkedin.com/in/example
+  location: Helsinki, Finland
+  work_right_line: right to work in Finland
+  languages: {English: C1, Finnish: A2}
+  language_lines: ["English, C1", "Finnish, A2 (learning)"]
+  gpa: "4.10"
+  gpa_scale: "5.0"
+  degree_level: bachelor
+  degree_fields: [software engineering, information technology, computer science, engineering, related field, technical, technology]
+  years_professional: 0.5
+  is_student: false
+  eu_citizen: false
+  permit_note: Check what your own permit allows before you answer permit questions.
+  home_area: [Helsinki, Espoo, Vantaa]
+
+rules:
+  banned:
+    - {pattern: '\bpaid (?:\w+ )?(?:intern|internship)', why: Just say internship.}
+    - {pattern: '\bninja\b', why: Sam does not like this word.}
+
+education:
+  id: edu.school
+  school: Example University of Applied Sciences
+  degree: BE, Software Engineering
+  dates: 2022 to 2026
+  status: degree completed May 2026
+  highlight: Thesis on search quality
+  credits: 240 ECTS
+  courses:
+    - {id: course.db, name: Databases, skills: [SQL, Databases]}
+    - {id: course.ml, name: Intro to Machine Learning, skills: [Machine learning, scikit-learn]}
+
+experience:
+  - id: exp.shop
+    title: Software Engineering Intern
+    org: Example Shop
+    place: Helsinki
+    dates: January 2026 – June 2026
+    stack: Web shop · Python backend, React
+    skills: [Python, React, JavaScript, REST APIs, Git, Code review, Playwright, Automated testing, Backend development, Frontend development]
+    bullets:
+      - {id: exp.shop.returns, base: 3, skills: [Python, REST APIs, Backend development], text: "Built the returns API in Python and connected it to the shop's React pages."}
+      - {id: exp.shop.tests, base: 2, skills: [Playwright, Automated testing], text: "Wrote 25 Playwright tests that run before every release."}
+    letter: {id: exp.shop.letter, text: "In my internship at Example Shop I built the returns API in Python and wrote 25 browser tests that run before every release."}
+    cautions: ["Another intern designed the pages. You built the API."]
+
+projects:
+  - id: proj.trails
+    name: Trail Finder
+    team: solo
+    link: github.com/example/trail-finder
+    stack: Python · Flask · SQLite · Docker
+    base: 3
+    skills: [Python, Flask, SQLite, SQL, Databases, Docker, REST APIs, pytest, Automated testing, HTML/CSS]
+    bullets:
+      - {id: proj.trails.what, text: "Web app that suggests hiking trails by length and weather, with 40 tests and a Docker setup."}
+    letter: {id: proj.trails.letter, noun: "Trail Finder, a web app I built on my own", text: "It suggests hiking trails by length and weather. I wrote 40 tests for it and packed it with Docker so anyone can run it."}
+  - id: proj.library
+    name: Library Desk
+    team: 4-person team
+    stack: Java · Spring Boot · MariaDB · Jenkins
+    base: 2
+    skills: [Java, Spring Boot, MariaDB, SQL, Databases, Jenkins, CI/CD, Agile/Scrum, REST APIs]
+    bullets:
+      - {id: proj.library.what, text: "Loan system for a small library. I built the reservation service and the build pipeline."}
+    letter: {id: proj.library.letter, noun: "Library Desk, a loan system my team of four built", text: "I built the reservation service in Java and the build pipeline behind it."}
+    cautions: ["The database design was a teammate's work."]
+  - id: proj.plant
+    name: Plant Watcher
+    team: solo
+    stack: MicroPython · Raspberry Pi Pico · MQTT
+    base: 1
+    skills: [MicroPython, Raspberry Pi, MQTT, IoT, Embedded systems]
+    bullets:
+      - {id: proj.plant.what, text: "Moisture sensor that sends readings over MQTT and warns me when a plant is dry."}
+    letter: {id: proj.plant.letter, noun: "Plant Watcher, a small device that looks after my plants", text: "A sensor sends moisture readings over MQTT and I get a warning when the soil is dry."}
+
+other_evidence:
+  - {id: other.tools, text: Everyday tools, skills: [Linux, AI coding tools]}
+
+skill_lines:
+  - {id: line.python, group: Languages, text: "Python (Flask)", skills: [Python, Flask]}
+  - {id: line.java, group: Languages, text: Java (Spring Boot), skills: [Java, Spring Boot]}
+  - {id: line.sql, group: Languages, text: SQL, skills: [SQL]}
+  - {id: line.react, group: Web & APIs, text: React, skills: [React, Frontend development]}
+  - {id: line.rest, group: Web & APIs, text: REST APIs, skills: [REST APIs]}
+  - {id: line.docker, group: Tools, text: "Docker, CI/CD, Jenkins", skills: [Docker, CI/CD, Jenkins]}
+  - {id: line.tests, group: Tools, text: "Playwright, pytest", skills: [Playwright, pytest, Automated testing]}
+  - {id: line.git, group: Tools, text: Git, skills: [Git]}
+  - {id: line.pi, group: Devices, text: "Raspberry Pi, MQTT", skills: [Raspberry Pi, MQTT, Embedded systems], only_if_asked: true}
+
+summary:
+  - {id: sum.open, always: true, evidence: [edu.school], text: "Software Engineering graduate (degree completed May 2026, GPA 4.10/5.0) who likes building useful things."}
+  - {id: sum.backend, evidence: [exp.shop, proj.library], skills: [Python, Java, REST APIs, Backend development], text: "I've built Python and Java backends with REST APIs."}
+  - {id: sum.devices, evidence: [proj.plant], skills: [Embedded systems, IoT, MQTT], text: "I've connected a sensor to a server over MQTT."}
+  - {id: sum.lang, always: true, evidence: [edu.school], text: "Fluent in English, learning Finnish (A2)."}
+
+letter:
+  degree: {id: edu.school, text: "I've just finished my Software Engineering degree with a GPA of 4.10/5.0."}
+  growth: {id: edu.school, text: "I like learning new tools by building something small with them first."}
+  relocate: {id: person, text: "I'm happy to relocate for this role."}
