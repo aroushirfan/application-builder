@@ -55,7 +55,7 @@ Hibernate/JPA: {alias: [hibernate, "=JPA"]}
 REST APIs: {alias: ["=REST", restful, "rest api", "rest apis", "=API", "=APIs"]}
 GraphQL: {alias: [graphql], near: [REST APIs]}
 OpenAPI: {alias: [openapi, swagger], near: [REST APIs]}
-Microservices: {alias: [microservices, microservice, "service-oriented", "distributed systems", distributed], near: [Docker, REST APIs]}
+Microservices: {alias: [microservices, microservice, "service-oriented", "distributed systems", distributed], near: [REST APIs, Docker], say: microservices}
 JWT authentication: {alias: ["=JWT", oauth, oauth2]}
 Databases: {alias: [database, databases, "data stores"]}
 PostgreSQL: {alias: [postgresql, postgres], near: [MariaDB, SQL]}
@@ -109,7 +109,7 @@ Software design: {alias: ["software design", "design patterns", "software archit
 Object-oriented programming: {alias: ["object-oriented", "object oriented", "=OOP"]}
 # --- AI and data
 Generative AI: {alias: ["generative ai", genai, "gen ai", "ai solutions", "applied ai"]}
-LLMs: {alias: ["=LLM", "=LLMs", "large language model", "large language models", "language models", "openai", "gemini"], implies: [Generative AI]}
+LLMs: {alias: ["=LLM", "=LLMs", "large language model", "large language models", "language models", "openai", "gemini", "llm api", "llm apis", "gemini api", "openai api"], implies: [Generative AI]}
 RAG: {alias: ["=RAG", "retrieval-augmented", "retrieval augmented", "retrieval-based"], implies: [LLMs]}
 AI agents: {alias: ["ai agent", "ai agents", agentic, "tool-calling", "tool calling", "software agents", "multi-agent"], implies: [LLMs]}
 MCP: {alias: ["=MCP", "model context protocol"], implies: [AI agents]}
@@ -137,7 +137,7 @@ Embedded systems: {alias: ["embedded systems", "embedded software", firmware, mi
 Raspberry Pi: {alias: ["raspberry pi"], implies: [Embedded systems]}
 MQTT: {alias: [mqtt], implies: [IoT]}
 IoT: {alias: ["=IoT", "internet of things"]}
-PLC and industrial automation: {alias: ["=PLC", scada, "industrial automation"]}
+PLC and industrial automation: {alias: ["=PLC", scada, "industrial automation"], say: industrial automation}
 Bluetooth: {alias: [bluetooth, "=BLE"], near: [MQTT]}
 # --- security and ways of working
 Cyber security: {alias: ["cyber security", cybersecurity, "information security", "secure coding", "ethical hacking"]}

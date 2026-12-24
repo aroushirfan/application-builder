@@ -16,10 +16,18 @@ SKILLS_FILE = Path(__file__).resolve().parent.parent / "data" / "skills.yaml"
 FINNISH_ENDING = r"(?::?(?:i?ll[aä]|i?ss[aä]|i?st[aä]|i?lle|i?lt[aä]|ien|in|en|n|t[aä]|i?[aä])|-\w+)?"
 
 
+# Wide words that are true for many people. Good for matching, weak in a headline.
+BROAD = {"Full-stack development", "Backend development", "Frontend development", "Mobile development", "Databases",
+         "Automated testing", "Git", "Code review", "Cloud platforms", "Technical documentation", "Data analysis",
+         "Object-oriented programming", "Software design", "Data modelling", "Generative AI", "Excel",
+         "Agile/Scrum", "Networking", "AI coding tools"}
+
+
 class SkillBook:
     def __init__(self, raw):
         self.near = {}
         self.implies = {}
+        self.say = {n: i.get("say", n) for n, i in raw.items()}     # how to write it inside a sentence
         self._patterns = []
         for name, info in raw.items():
             self.near[name] = info.get("near") or []
