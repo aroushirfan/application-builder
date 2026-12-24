@@ -1,0 +1,151 @@
+# Skill names the tool can recognise in a job ad.
+#
+# <Name as shown on a CV>:
+#   alias:   other spellings. A leading "=" means match upper/lower case exactly
+#            (needed for words like Go, React and REST that are also normal words).
+#   near:    skills that make this one quick to learn. Never counts as having it.
+#   implies: having THIS skill is also evidence for the listed broader ones.
+
+# --- languages
+Python: {alias: [python]}
+MicroPython: {alias: [micropython]}
+Java: {alias: [java], near: ["C#", Kotlin]}
+JavaScript: {alias: [javascript, "=JS", "ES6"]}
+TypeScript: {alias: [typescript, "=TS"], implies: [JavaScript]}
+C#: {alias: ["c#", "=C Sharp"], near: [Java]}
+.NET: {alias: [".net", "asp.net", "dotnet"], near: [Java, Spring Boot]}
+Blazor: {alias: [blazor], near: ["C#", React]}
+C++: {alias: ["c++"], near: [Rust]}
+C: {alias: ["=C programming", "=C/C++", "embedded C"], near: [Rust]}
+Go: {alias: [golang, "=Go,", "=Go or", "=Go/", "=, Go", "=or Go", "=and Go"], near: [Python, Java, Rust]}
+Rust: {alias: ["=Rust"]}
+Kotlin: {alias: [kotlin], near: [Java]}
+Swift: {alias: ["=Swift", swiftui], near: [React Native]}
+PHP: {alias: [php, laravel], near: [Python]}
+Ruby: {alias: ["=Ruby", "ruby on rails"], near: [Python]}
+Scala: {alias: [scala], near: [Java]}
+R: {alias: ["=R programming", "=R,", "=R or"], near: [Python]}
+SQL: {alias: [sql]}
+Bash: {alias: ["=Bash", "shell scripting", "shell scripts", groovy], near: [Linux]}
+HTML/CSS: {alias: [html, css, html5, css3]}
+Tailwind CSS: {alias: [tailwind], near: [HTML/CSS]}
+# --- frontend
+React: {alias: ["=React", "react.js", reactjs], implies: [JavaScript, Frontend development]}
+React Native: {alias: ["react native", "=Expo"], implies: [Mobile development]}
+Next.js: {alias: ["next.js", nextjs], implies: [React]}
+Angular: {alias: [angular], near: [React, TypeScript]}
+Vue: {alias: ["=Vue", "vue.js", vuejs], near: [React]}
+Svelte: {alias: [svelte], near: [React]}
+Flutter: {alias: [flutter], near: [React Native]}
+JavaFX: {alias: [javafx]}
+Mobile development: {alias: ["mobile development", "mobile app", "mobile apps", "mobile application"]}
+Frontend development: {alias: [frontend, "front-end", "front end", "web ui", "user interfaces"]}
+Accessibility: {alias: [accessibility, wcag]}
+UX design: {alias: ["ux design", "user experience design", figma]}
+# --- backend and data stores
+Backend development: {alias: [backend, "back-end", "back end", "server-side"]}
+Full-stack development: {alias: ["full stack", "full-stack", fullstack]}
+Node.js: {alias: ["node.js", nodejs, "=Node"], implies: [JavaScript, Backend development]}
+Express.js: {alias: ["express.js", expressjs, "=Express"], implies: [Node.js, REST APIs]}
+Flask: {alias: [flask], implies: [Python, Backend development]}
+FastAPI: {alias: [fastapi], implies: [Python, REST APIs, Backend development]}
+Django: {alias: [django], near: [Flask, FastAPI]}
+Spring Boot: {alias: ["spring boot", "=Spring", springboot], implies: [Java, REST APIs, Backend development]}
+Hibernate/JPA: {alias: [hibernate, "=JPA"]}
+REST APIs: {alias: ["=REST", restful, "rest api", "rest apis", "=API", "=APIs"]}
+GraphQL: {alias: [graphql], near: [REST APIs]}
+OpenAPI: {alias: [openapi, swagger], near: [REST APIs]}
+Microservices: {alias: [microservices, microservice, "service-oriented", "distributed systems", distributed], near: [Docker, REST APIs]}
+JWT authentication: {alias: ["=JWT", oauth, oauth2]}
+Databases: {alias: [database, databases, "data stores"]}
+PostgreSQL: {alias: [postgresql, postgres], near: [MariaDB, SQL]}
+MySQL: {alias: [mysql], near: [MariaDB, SQL]}
+MariaDB: {alias: [mariadb], implies: [SQL, Databases], near: []}
+SQLite: {alias: [sqlite], implies: [SQL, Databases]}
+MongoDB: {alias: [mongodb, mongo], implies: [Databases, NoSQL]}
+NoSQL: {alias: [nosql]}
+Firebase: {alias: [firebase, firestore], implies: [NoSQL, Databases]}
+Redis: {alias: [redis, valkey], near: [Databases]}
+Kafka: {alias: [kafka, "event streaming"], near: [MQTT]}
+Elasticsearch: {alias: [elasticsearch, opensearch], near: [Databases]}
+ClickHouse: {alias: [clickhouse], near: [SQL]}
+Snowflake: {alias: [snowflake], near: [SQL]}
+Databricks: {alias: [databricks, "apache spark", "=Spark", pyspark], near: [Python, SQL]}
+dbt: {alias: ["=dbt"], near: [SQL]}
+Airflow: {alias: [airflow], near: [Python]}
+ETL and data pipelines: {alias: ["data pipeline", "data pipelines", "=ETL", "=ELT"]}
+Power BI: {alias: ["power bi", powerbi, tableau, looker], near: [pandas, SQL]}
+Power Platform: {alias: ["power platform", "power apps", "power automate"]}
+Excel: {alias: ["=Excel", spreadsheets]}
+# --- cloud and operations
+AWS: {alias: ["=AWS", "amazon web services", sagemaker], near: [Google Cloud]}
+Azure: {alias: [azure], near: [Google Cloud]}
+Google Cloud: {alias: [gcp, "google cloud", "cloud run"], implies: [Cloud platforms]}
+Cloud platforms: {alias: ["cloud platform", "cloud platforms", "cloud services", "cloud technologies", "cloud-native", "cloud environment", "cloud environments", "public cloud"]}
+Docker: {alias: [docker, containerization, containerisation, containers], implies: []}
+Kubernetes: {alias: [kubernetes, k8s]}
+OpenShift: {alias: [openshift], near: [Kubernetes]}
+Terraform: {alias: [terraform, "infrastructure as code", "=IaC"], near: [Docker, Google Cloud]}
+Ansible: {alias: [ansible], near: [Linux]}
+CI/CD: {alias: ["ci/cd", "continuous integration", "continuous delivery", "=CI"]}
+Jenkins: {alias: [jenkins], implies: [CI/CD]}
+GitHub Actions: {alias: ["github actions"], implies: [CI/CD]}
+GitLab: {alias: [gitlab], near: [Git, CI/CD]}
+Git: {alias: ["=Git", "version control", github]}
+Linux: {alias: [linux, unix]}
+Prometheus/Grafana: {alias: [prometheus, grafana, observability], near: [Linux]}
+Networking: {alias: ["ip networking", "tcp/ip", "=DNS", "network protocols"]}
+# --- quality
+Automated testing: {alias: ["automated testing", "test automation", "automated tests", "unit tests", "unit testing", "write tests", "automated quality checks", "testing"]}
+Playwright: {alias: [playwright], implies: [Automated testing]}
+Cypress: {alias: [cypress, selenium], near: [Playwright]}
+Robot Framework: {alias: ["robot framework"], near: [Playwright, Python]}
+pytest: {alias: [pytest], implies: [Automated testing]}
+JUnit: {alias: [junit, mockito], implies: [Automated testing]}
+SonarQube: {alias: [sonarqube]}
+Code review: {alias: ["code review", "code reviews", "pull requests"]}
+Data structures and algorithms: {alias: ["data structures", algorithms]}
+Software design: {alias: ["software design", "design patterns", "software architecture"]}
+Object-oriented programming: {alias: ["object-oriented", "object oriented", "=OOP"]}
+# --- AI and data
+Generative AI: {alias: ["generative ai", genai, "gen ai", "ai solutions", "applied ai"]}
+LLMs: {alias: ["=LLM", "=LLMs", "large language model", "large language models", "language models", "openai", "gemini"], implies: [Generative AI]}
+RAG: {alias: ["=RAG", "retrieval-augmented", "retrieval augmented", "retrieval-based"], implies: [LLMs]}
+AI agents: {alias: ["ai agent", "ai agents", agentic, "tool-calling", "tool calling", "software agents", "multi-agent"], implies: [LLMs]}
+MCP: {alias: ["=MCP", "model context protocol"], implies: [AI agents]}
+LangChain/LangGraph: {alias: [langchain, langgraph], implies: [LLMs]}
+Prompt engineering: {alias: ["prompt engineering", "prompt design", "writing prompts", "prompting"]}
+AI coding tools: {alias: ["ai coding", "coding assistants", "coding assistant", "claude code", copilot, "=Cursor", "ai-augmented development", "ai-assisted development", "ai-assisted", "ai assisted", "ai-avusteisesta", "ai-avusteinen", "ai-native", "coding agent", "coding agents", "ai tools", "ai development tools"]}
+Model evaluation: {alias: ["model evaluation", "evaluate model", "evaluating models", "evaluation frameworks", "evaluating ai-generated"]}
+Fine-tuning: {alias: ["fine-tuning", "fine tuning", "finetuning", lora]}
+Machine learning: {alias: ["machine learning", "=ML", "ml models"]}
+Deep learning: {alias: ["deep learning", "neural networks", "neural network"], implies: [Machine learning]}
+Computer vision: {alias: ["computer vision", "image analysis", "image classification", "image processing"]}
+MLOps: {alias: [mlops, mlflow], near: [CI/CD, Machine learning]}
+PyTorch: {alias: [pytorch], implies: [Deep learning]}
+TensorFlow/Keras: {alias: [tensorflow, keras], implies: [Deep learning]}
+scikit-learn: {alias: ["scikit-learn", sklearn], implies: [Machine learning]}
+Hugging Face: {alias: ["hugging face", huggingface]}
+pandas: {alias: [pandas], implies: [Data analysis]}
+NumPy: {alias: [numpy]}
+Data analysis: {alias: ["data analysis", "data analytics", "analysing data", "analyzing data", "structured datasets"]}
+Data modelling: {alias: ["data model", "data models", "data modelling", "data modeling"]}
+Statistics: {alias: [statistics, statistical]}
+Vector databases: {alias: ["vector database", "vector databases", "vector store", chromadb, pinecone, pgvector, embeddings]}
+# --- devices
+Embedded systems: {alias: ["embedded systems", "embedded software", firmware, microcontroller, microcontrollers]}
+Raspberry Pi: {alias: ["raspberry pi"], implies: [Embedded systems]}
+MQTT: {alias: [mqtt], implies: [IoT]}
+IoT: {alias: ["=IoT", "internet of things"]}
+PLC and industrial automation: {alias: ["=PLC", scada, "industrial automation"]}
+Bluetooth: {alias: [bluetooth, "=BLE"], near: [MQTT]}
+# --- security and ways of working
+Cyber security: {alias: ["cyber security", cybersecurity, "information security", "secure coding", "ethical hacking"]}
+Payments (Stripe): {alias: [stripe, "payment integration"]}
+Agile/Scrum: {alias: [agile, "=Scrum", kanban]}
+Jira: {alias: [jira, trello]}
+Technical documentation: {alias: ["technical documentation", "technical writing", "document solutions"]}
+Usability testing: {alias: ["usability testing", "user testing", "user tests", "user acceptance testing"]}
+Salesforce: {alias: [salesforce]}
+ServiceNow: {alias: [servicenow]}
+SAP: {alias: ["=SAP"]}
