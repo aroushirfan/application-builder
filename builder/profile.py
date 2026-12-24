@@ -112,8 +112,20 @@ class Profile:
         return notes
 
 
+_cache = {}
+
+
 def load(path):
+    """Read the profile. The same file is not read twice until you change it."""
     path = Path(path)
+    stamp = (str(path.resolve()), path.stat().st_mtime_ns)
+    if stamp not in _cache:
+        _cache.clear()
+        _cache[stamp] = _read(path)
+    return _cache[stamp]
+
+
+def _read(path):
     try:
         return Profile(yaml.safe_load(path.read_text(encoding="utf-8")))
     except KeyError as missing:
