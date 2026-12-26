@@ -1,24 +1,25 @@
-# Application builder
+# Application Builder
 
-Paste a job ad. Get an honest answer about the fit, a one-page CV, a letter draft and a tracker row.
-It runs on your own computer and sends nothing anywhere unless you turn on the optional language model. You read everything and you apply yourself.
+Paste a job ad and get an honest answer. **Do I fit this job, and what am I missing?** Then it helps you make a one-page CV and a letter.
 
-## What makes it different
+![A job ad pasted into the page](docs/1-paste-the-ad.png)
 
-Most CV tools rewrite your text to match the ad. This one can only use sentences from your own profile file.
-Every sentence carries an evidence id, and a checker refuses skills or numbers that the evidence does not show.
+## The problem
+Many AI tools make your CV sound better by adding things that are not true. This one can't. It may only use facts that you wrote down yourself, and it refuses to add a skill or a number that you can't prove.
 
-1. **Hard gates first.** Language level, years, students only, citizenship, clearance, permit, place, seniority and deadline.
-2. **Then the requirements,** one by one, with the project that proves each one. It shows counts, not a match percentage.
-3. **CV** in one template, with the most relevant projects first. It drops the last project until the PDF fits one page. You also get plain text.
-4. **Letter** that says one real gap out loud. It stays "not ready" until you write why you want this job.
-5. **Tracker row** that you see before it is written. The old file is kept as a backup.
+## What it does
+1. **Finds deal breakers first**, like "fluent Finnish needed" or a deadline that has passed.
+2. **Checks each wish in the ad** and says yes or no, with the reason.
+3. **Makes a one-page CV** with your best matching projects at the top.
+4. **Starts a letter for you.** It stays "not ready" until you write in your own words why you want the job.
+5. **Keeps a list** of where you have applied.
 
-Why it works this way is in [docs/research.md](docs/research.md). How it works is in [LEARN.md](LEARN.md).
+![The answer, with yes or no for each thing the ad asks for](docs/2-honest-answer.png)
 
-## Run it
+It never applies for you, and it sends nothing to the internet unless you turn on the extra AI help.
 
-Windows PowerShell, from this folder.
+## Try it
+You need [Python](https://www.python.org/downloads/) and Windows. Open PowerShell in this folder and paste these lines one by one.
 
 ```powershell
 python -m venv .venv
@@ -26,39 +27,16 @@ python -m venv .venv
 .venv\Scripts\python app.py
 ```
 
-Open http://127.0.0.1:5000. Without your own profile it uses a made-up person, so you can try it with `sample/ad.txt`.
+Open http://127.0.0.1:5000 and paste the text from `sample/ad.txt`. It starts with a made-up person called Sam.
 
-## Use your own facts
+**To use your own facts,** make a folder called `private`, copy `sample/profile.yaml` into it, and change the text. Git ignores that folder, so it does not get uploaded with the code.
 
-Copy `sample/profile.yaml` to `private/profile.yaml` and change everything. The `private` folder is never committed.
-The app refuses to start a page if a skill line has no evidence or if a skill name is misspelled.
+## Is it finished?
+It works. These things could be better:
+- It looks for words, not meaning, so an unusual sentence can fool it. Always read the ad yourself.
+- It is made for ads in English. Finnish ads only work partly.
+- It can't tell if a letter is good. That is your job.
 
-| Setting | What it does | Default |
-|---|---|---|
-| `BUILDER_PROFILE` | your profile file | `private/profile.yaml`, else the sample |
-| `BUILDER_OUT` | where applications are saved | `private/applications` |
-| `BUILDER_TRACKER` | your tracker, a Markdown table that starts with a `#` column | `private/tracker.md` |
-| `PORT` | port | 5000 |
-| `LLM_API_KEY` | turns on optional rewriting | off |
-| `LLM_BASE_URL`, `LLM_MODEL` | any service with the OpenAI chat format | OpenAI, `gpt-5-mini` |
+More for developers is in [docs/DETAILS.md](docs/DETAILS.md), and the reading behind it is in [docs/research.md](docs/research.md).
 
-With a key, letter paragraphs go to that provider when you tick the box. Your name, phone and email are not sent.
-A rewrite that fails the checker is thrown away.
-
-## Test it
-
-```powershell
-.venv\Scripts\python -m pytest -q
-.venv\Scripts\python tools\drive.py sample\ad.txt
-```
-
-The second command starts the real app, uses it over HTTP and prints what happened. It works on a copy of the tracker.
-
-## What it does badly
-
-- It matches words, not meaning. A skill that is not in `data/skills.yaml` is marked "read it".
-- "Used in one project" and "used every day" both count as yes. The note tells you how strong the proof is.
-- Vague ads give no verdict. Finnish ads work partly. Other languages do not.
-- Gates are patterns. An unusual sentence can slip through, so still read the ad.
-- After you edit the letter by hand, the check is looser, because the evidence ids are gone. It catches first-person claims about skills you do not have, not every untrue sentence. "I led a team of ten" or "I am an expert" in a skill you do have would pass.
-- It cannot tell whether a letter is good. That is your job.
+Built in December 2026 with Claude Code.
